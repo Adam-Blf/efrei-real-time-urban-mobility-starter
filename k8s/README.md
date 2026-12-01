@@ -1,6 +1,6 @@
 # Kubernetes
 
-À développer par l'étudiant :
+Vous devez développer les éléments suivants :
 - manifests Deployment et Service pour le frontend et le backend ;
 - configuration des variables d'environnement et secrets ;
 - probes de disponibilité et de vivacité ;

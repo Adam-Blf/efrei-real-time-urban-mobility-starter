@@ -1,6 +1,6 @@
 # Data Pipeline
 
-Cette partie est à développer par l'étudiant à partir des clients API du dossier `starter/`.
+Vous devez développer cette partie à partir des clients API du dossier `starter/`.
 
 Pistes de travail :
 1. extraction des véhicules Dott et des données météo ;

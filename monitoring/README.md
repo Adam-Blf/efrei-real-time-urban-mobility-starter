@@ -1,6 +1,6 @@
 # Monitoring
 
-À développer par l'étudiant avec Prometheus et Grafana.
+Vous devez développer cette partie avec Prometheus et Grafana.
 
 Indicateurs attendus :
 - disponibilité et santé du backend ;

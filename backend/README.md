@@ -1,6 +1,6 @@
 # Backend – FastAPI
 
-Cette partie est à développer par l'étudiant.
+Vous devez développer cette partie.
 
 Le backend devra :
 - exposer une API REST documentée avec OpenAPI/Swagger ;

@@ -1,6 +1,6 @@
 # Tests et qualité logicielle
 
-À développer par l'étudiant :
+Vous devez développer les éléments suivants :
 - tests unitaires des transformations et règles métier ;
 - tests du backend FastAPI ;
 - tests des composants frontend ;
