@@ -20,8 +20,8 @@ Deux technologies sont autorisées :
 1. Python : Streamlit, Pandas, Plotly et Folium ou PyDeck.
 2. JavaScript : React, JavaScript, Recharts et React Leaflet.
 
-Les étudiants choisissent une seule option.
+Vous choisissez une seule option.
 
 Les deux interfaces consomment le même backend FastAPI et doivent respecter les mêmes exigences fonctionnelles.
 
-L'architecture est indicative. Les étudiants doivent documenter les choix techniques et les flux de données réellement implémentés.
+L'architecture est indicative. Vous devez documenter vos choix techniques et les flux de données réellement implémentés.

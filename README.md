@@ -1,16 +1,16 @@
 # EFREI – Real-Time Urban Mobility Intelligence
 
-**Classe : M2 DES | Starter Kit étudiant | Projet individuel**
+**Classe : M2 DES | Starter Kit pédagogique | Projet individuel**
 
 Ce dépôt fournit un point de départ commun pour le projet *Real-Time Urban Mobility Intelligence*. Il contient deux clients Python permettant de vérifier l'accès aux sources de données publiques Dott GBFS et Open-Meteo, ainsi qu'un programme de démonstration.
 
-> Le Starter Kit n'est pas la solution du projet. Les étudiants doivent concevoir et développer eux-mêmes le pipeline Data, les stockages, le backend, le frontend, les tests, la chaîne CI/CD, les images Docker, le déploiement Kubernetes et le monitoring. Le cahier des charges détaillé sera fourni séparément.
+> Le Starter Kit n'est pas la solution du projet. Vous devez concevoir et développer le pipeline Data, les stockages, le backend, le frontend, les tests, la chaîne CI/CD, les images Docker, le déploiement Kubernetes et le monitoring. Le cahier des charges détaillé sera fourni séparément.
 
 ## 1. Contexte
 
 Une entreprise de mobilité souhaite superviser une flotte de vélos électriques à Paris. Les données doivent être collectées, contrôlées, historisées et exposées dans une application Web de supervision.
 
-Les étudiants doivent transformer ce socle en une plateforme Full-Stack Data & DevOps :
+Vous devez transformer ce socle en une plateforme Full-Stack Data & DevOps :
 - ingestion et transformation des données ;
 - stockage PostgreSQL et Cassandra ;
 - API backend avec FastAPI ;
@@ -30,7 +30,7 @@ Les étudiants doivent transformer ce socle en une plateforme Full-Stack Data & 
 - Flux stations/points virtuels : `station_information` et `station_status`
 - Documentation du standard : https://gbfs.org/
 
-Le flux est public et ne nécessite pas de clé API au moment de la préparation du Starter Kit. Sa disponibilité, ses champs et ses conditions d'accès peuvent évoluer. Les étudiants doivent gérer les erreurs et vérifier les données reçues.
+Le flux est public et ne nécessite pas de clé API au moment de la préparation du Starter Kit. Sa disponibilité, ses champs et ses conditions d'accès peuvent évoluer. Vous devez gérer les erreurs et vérifier les données reçues.
 
 **Important :** dans les données Dott observées pendant la préparation, `station_information` et `station_status` décrivent notamment des points virtuels et ne doivent pas être interprétés automatiquement comme des stations physiques avec des vélos en station. Le flux `free_bike_status` est la source principale pour les véhicules géolocalisés.
 
@@ -58,7 +58,7 @@ Le développement du tableau de bord est obligatoire, mais le choix de la techno
 - Recharts : graphiques interactifs ;
 - React Leaflet : cartographie interactive.
 
-Les deux options sont équivalentes dans l'évaluation. Les étudiants choisissent une seule technologie.
+Les deux options sont équivalentes dans l'évaluation. Vous choisissez une seule technologie.
 
 Dans les deux cas, le tableau de bord doit consommer les données du backend FastAPI et respecter les mêmes exigences fonctionnelles : KPI, graphiques, carte interactive, filtres et actualisation des données.
 
@@ -68,7 +68,7 @@ Dans les deux cas, le tableau de bord doit consommer les données du backend Fas
 - Git ;
 - Connexion Internet ;
 - VS Code ou autre éditeur ;
-- Node.js uniquement pour les étudiants choisissant React.
+- Node.js uniquement si vous choisissez React.
 
 
 
@@ -122,13 +122,13 @@ monitoring/
 docs/
 ```
 
-Les dossiers `frontend`, `backend`, `data_pipeline`, `database`, `tests`, `k8s` et `monitoring` contiennent des points de repère : ils sont à compléter par les étudiants.
+Les dossiers `frontend`, `backend`, `data_pipeline`, `database`, `tests`, `k8s` et `monitoring` contiennent des points de repère : ils sont à compléter par vos soins.
 
 ## 6. Données d'exemple
 
 `data/sample.json` contient un petit jeu **fictif** servant à comprendre la structure possible des données. Il ne doit pas être présenté comme un relevé réel de l'API.
 
-Les données réelles doivent être récupérées depuis les sources API. Pour le développement, les étudiants peuvent également utiliser des fixtures de test contrôlées.
+Les données réelles doivent être récupérées depuis les sources API. Pour le développement, vous pouvez également utiliser des fixtures de test contrôlées.
 
 ## 7. Repères de qualité des données
 
@@ -147,12 +147,12 @@ Conversions courantes à vérifier :
 - pourcentage : `current_fuel_percent * 100` si la valeur source est comprise entre 0 et 1 ;
 - autonomie en km : `current_range_meters / 1000`.
 
-La notion de « disponible » doit être définie et documentée par l'étudiant. La combinaison `not is_disabled and not is_reserved` est une règle métier simplifiée, pas une garantie de disponibilité commerciale.
+La notion de « disponible » doit être définie et définie et documentée par vos soins. La combinaison `not is_disabled and not is_reserved` est une règle métier simplifiée, pas une garantie de disponibilité commerciale.
 
 ## 8. Règles de travail
 
 - Travail individuel.
-- Chaque étudiant travaille sur son fork et son propre dépôt.
+- Vous travaillez sur votre fork et votre propre dépôt.
 - Ne jamais committer de mot de passe, token, clé ou fichier `.env`.
 - Documenter les choix d'architecture.
 - Les données affichées dans l'application doivent provenir du backend et des bases de données, pas de valeurs codées en dur.

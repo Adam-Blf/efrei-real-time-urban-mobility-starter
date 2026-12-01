@@ -2,7 +2,7 @@
 
 Le développement du tableau de bord interactif est obligatoire.
 
-L'étudiant choisit librement une des deux technologies suivantes.
+Vous choisissez librement une des deux technologies suivantes.
 
 ## Option A – Python
 
@@ -25,7 +25,7 @@ pip install -r frontend/requirements-python.txt
 streamlit run frontend/app.py
 ```
 
-Le fichier `app.py` est à créer par l'étudiant.
+Le fichier `app.py` est à créer par vos soins.
 
 ## Option B – JavaScript
 
@@ -37,7 +37,7 @@ Technologies recommandées :
 - React Leaflet : cartographie interactive ;
 - Tailwind CSS : mise en forme (facultatif).
 
-L'étudiant organise librement son application React.
+Vous organisez librement son application React.
 
 ## Exigences fonctionnelles communes
 
