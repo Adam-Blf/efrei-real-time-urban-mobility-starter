@@ -138,7 +138,7 @@ PY
         withCredentials([file(credentialsId: 'kubeconfig', variable: 'KUBECONFIG')]) {
           sh '''
             sed -i "s/newTag: .*/newTag: $IMAGE_TAG/" k8s/base/kustomization.yaml
-            sed -i "s/app.kubernetes.io\\/version: .*/app.kubernetes.io\\/version: \\"$IMAGE_TAG\\"/" k8s/base/kustomization.yaml
+            sed -i "s/APP_VERSION: .*/APP_VERSION: \"$IMAGE_TAG\"/" k8s/base/config.yaml
             kubectl apply -k k8s/base
             kubectl -n mobility rollout status deployment/api --timeout=300s
             kubectl -n mobility rollout status deployment/frontend --timeout=300s
