@@ -1,0 +1,74 @@
+# Prometheus + Grafana + kube-state-metrics + node-exporter, installed by the K3s
+# helm-controller. Grafana admin credentials come from the grafana-admin Secret
+# created by monitoring/install.sh (never committed).
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+---
+apiVersion: helm.cattle.io/v1
+kind: HelmChart
+metadata:
+  name: kube-prometheus-stack
+  namespace: kube-system
+spec:
+  repo: https://prometheus-community.github.io/helm-charts
+  chart: kube-prometheus-stack
+  version: 94.5.0
+  targetNamespace: monitoring
+  valuesContent: |-
+    alertmanager:
+      enabled: false
+    kubeEtcd: { enabled: false }
+    kubeControllerManager: { enabled: false }
+    kubeScheduler: { enabled: false }
+    kubeProxy: { enabled: false }
+    prometheus:
+      prometheusSpec:
+        retention: 3d
+        resources:
+          requests: { cpu: 100m, memory: 512Mi }
+          limits: { memory: 1Gi }
+        serviceMonitorSelectorNilUsesHelmValues: false
+        podMonitorSelectorNilUsesHelmValues: false
+    grafana:
+      admin:
+        existingSecret: grafana-admin
+        userKey: admin-user
+        passwordKey: admin-password
+      resources:
+        requests: { cpu: 50m, memory: 256Mi }
+        limits: { memory: 512Mi }
+      ingress:
+        enabled: true
+        ingressClassName: traefik
+        annotations:
+          cert-manager.io/cluster-issuer: letsencrypt
+        hosts: [grafana.13-39-201-22.sslip.io]
+        tls:
+          - secretName: grafana-tls
+            hosts: [grafana.13-39-201-22.sslip.io]
+      sidecar:
+        dashboards:
+          enabled: true
+          label: grafana_dashboard
+          searchNamespace: ALL
+    kube-state-metrics:
+      resources:
+        requests: { cpu: 20m, memory: 64Mi }
+    prometheus-node-exporter:
+      resources:
+        requests: { cpu: 20m, memory: 32Mi }
+---
+apiVersion: monitoring.coreos.com/v1
+kind: PodMonitor
+metadata:
+  name: mobility-api
+  namespace: mobility
+spec:
+  selector:
+    matchLabels: { app: api }
+  podMetricsEndpoints:
+    - port: http
+      path: /metrics
+      interval: 30s
