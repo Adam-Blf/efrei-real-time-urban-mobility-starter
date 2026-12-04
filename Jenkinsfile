@@ -70,14 +70,16 @@ pipeline {
             docker run --rm --network ci_default --volumes-from "$(hostname)" -w "$WORKSPACE" \
               -e SONAR_HOST_URL="$SONAR_HOST_URL" -e SONAR_TOKEN="$SONAR_AUTH_TOKEN" \
               sonarsource/sonar-scanner-cli:latest \
-              -Dsonar.projectVersion="$IMAGE_TAG" -Dsonar.scm.revision="$GIT_COMMIT"
+              -Dsonar.projectBaseDir="$WORKSPACE" -Dsonar.working.directory="$WORKSPACE/.scannerwork" \n              -Dsonar.projectVersion="$IMAGE_TAG" -Dsonar.scm.revision="$GIT_COMMIT"
           '''
         }
         // Explicit Quality Gate check: wait for the Compute Engine task, then fail unless status is OK.
         withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
           timeout(time: 10, unit: 'MINUTES') {
             sh '''
-              TASK_ID=$(grep '^ceTaskId=' .scannerwork/report-task.txt | cut -d= -f2)
+              set -e
+              TASK_ID=$(grep '^ceTaskId=' "$WORKSPACE/.scannerwork/report-task.txt" | cut -d= -f2)
+              test -n "$TASK_ID"
               SQ=http://sonarqube:9000
               while :; do
                 STATUS=$(docker run --rm --network ci_default curlimages/curl:8.11.1 -s -u "$SONAR_TOKEN:" "$SQ/api/ce/task?id=$TASK_ID" | python3 -c "import json,sys;print(json.load(sys.stdin)['task']['status'])")
