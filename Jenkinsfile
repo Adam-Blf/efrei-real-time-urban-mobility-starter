@@ -70,7 +70,8 @@ pipeline {
             docker run --rm --network ci_default --volumes-from "$(hostname)" -w "$WORKSPACE" \
               -e SONAR_HOST_URL="$SONAR_HOST_URL" -e SONAR_TOKEN="$SONAR_AUTH_TOKEN" \
               sonarsource/sonar-scanner-cli:latest \
-              -Dsonar.projectBaseDir="$WORKSPACE" -Dsonar.working.directory="$WORKSPACE/.scannerwork" \n              -Dsonar.projectVersion="$IMAGE_TAG" -Dsonar.scm.revision="$GIT_COMMIT"
+              -Dsonar.projectBaseDir="$WORKSPACE" -Dsonar.working.directory="$WORKSPACE/.scannerwork" \
+              -Dsonar.projectVersion="$IMAGE_TAG" -Dsonar.scm.revision="$GIT_COMMIT"
           '''
         }
         // Explicit Quality Gate check: wait for the Compute Engine task, then fail unless status is OK.
