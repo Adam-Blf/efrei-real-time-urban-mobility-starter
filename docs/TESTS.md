@@ -11,8 +11,22 @@
 | Clients du starter | pytest | `tests/test_dott_api.py`, `tests/test_weather_api.py` | découverte GBFS, erreurs |
 | Dashboard | Vitest | `frontend/src/lib/lib.test.ts` | seuils et couleurs, construction des requêtes, formats, client API |
 
-Résultat local au 04/12/2026 : 69 tests pytest (89 % de couverture Python) et 21 tests Vitest
-(100 % des lignes de `frontend/src/lib`).
+Résultat au 04/12/2026 : 69 tests pytest et 21 tests Vitest, tous verts.
+
+Mesure SonarQube de l'analyse lancée par Jenkins (build 6, version `1.0.0-18bd730`) :
+
+| Indicateur | Valeur |
+|---|---|
+| Couverture (périmètre déclaré) | 95,3 % |
+| Bugs | 0 |
+| Vulnérabilités | 0 |
+| Code smells | 0 |
+| Security hotspots | 0 |
+| Duplication | 0,0 % |
+| Quality Gate `Mobility Gate` | Passed |
+
+La couverture Python est mesurée depuis la racine (`.coveragerc`, `relative_files = True`)
+pour que SonarQube rattache chaque fichier sans ambiguïté.
 
 ## Périmètre de couverture
 
