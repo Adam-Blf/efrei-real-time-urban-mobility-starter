@@ -50,7 +50,7 @@ pipeline {
           . .venv/bin/activate
           mkdir -p reports
           pytest -q --junitxml=reports/pytest.xml \
-            --cov=mobility --cov=starter --cov-report=xml:coverage.xml --cov-report=term
+            --cov --cov-report=xml:coverage.xml --cov-report=term
           cd frontend && npx tsc -b && npx vitest run --coverage
         '''
       }
@@ -73,8 +73,30 @@ pipeline {
               -Dsonar.projectVersion="$IMAGE_TAG" -Dsonar.scm.revision="$GIT_COMMIT"
           '''
         }
-        timeout(time: 10, unit: 'MINUTES') {
-          waitForQualityGate abortPipeline: true
+        // Explicit Quality Gate check: wait for the Compute Engine task, then fail unless status is OK.
+        withCredentials([string(credentialsId: 'sonar-token', variable: 'SONAR_TOKEN')]) {
+          timeout(time: 10, unit: 'MINUTES') {
+            sh '''
+              TASK_ID=$(grep '^ceTaskId=' .scannerwork/report-task.txt | cut -d= -f2)
+              SQ=http://sonarqube:9000
+              while :; do
+                STATUS=$(docker run --rm --network ci_default curlimages/curl:8.11.1 -s -u "$SONAR_TOKEN:" "$SQ/api/ce/task?id=$TASK_ID" | python3 -c "import json,sys;print(json.load(sys.stdin)['task']['status'])")
+                echo "SonarQube task $TASK_ID: $STATUS"
+                case "$STATUS" in SUCCESS) break ;; FAILED|CANCELED) exit 1 ;; esac
+                sleep 5
+              done
+              ANALYSIS_ID=$(docker run --rm --network ci_default curlimages/curl:8.11.1 -s -u "$SONAR_TOKEN:" "$SQ/api/ce/task?id=$TASK_ID" | python3 -c "import json,sys;print(json.load(sys.stdin)['task']['analysisId'])")
+              docker run --rm --network ci_default curlimages/curl:8.11.1 -s -u "$SONAR_TOKEN:" "$SQ/api/qualitygates/project_status?analysisId=$ANALYSIS_ID" > qg.json
+              python3 - <<'PY'
+import json
+s = json.load(open("qg.json"))["projectStatus"]
+for c in s.get("conditions", []):
+    print(f"  {c['metricKey']}: {c.get('actualValue')} ({c['status']}, seuil {c['comparator']} {c['errorThreshold']})")
+print("Quality Gate status:", s["status"])
+raise SystemExit(0 if s["status"] == "OK" else 1)
+PY
+            '''
+          }
         }
       }
     }
