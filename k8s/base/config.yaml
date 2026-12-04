@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mobility-config
+  namespace: mobility
+data:
+  CASSANDRA_HOSTS: "cassandra-0.cassandra,cassandra-1.cassandra,cassandra-2.cassandra"
+  CASSANDRA_KEYSPACE: "mobility"
+  CASSANDRA_RF: "3"
+  CASSANDRA_WRITE_CL: "QUORUM"
+  WEATHER_LATITUDE: "48.8566"
+  WEATHER_LONGITUDE: "2.3522"
+  CORS_ORIGINS: "https://mobility.13-39-201-22.sslip.io,https://mobility.beloucif.com"
+  LOG_LEVEL: "INFO"
