@@ -32,8 +32,8 @@
 - [X] T016 [US3] Jenkins JCasC + SonarQube en Docker Compose sur le nœud CI
 - [X] T017 [US3] `Jenkinsfile` 8 étapes, `sonar-project.properties`
 - [X] T018 [US3] Manifests K8s (kustomize), cert-manager, Secret PostgreSQL hors Git
-- [ ] T019 [US3] Tokens Docker Hub et SonarQube écrits sur le nœud CI (action d'Adam)
-- [ ] T020 [US3] Quality Gate `Mobility Gate` et webhook SonarQube vers Jenkins
+- [X] T019 [US3] Tokens Docker Hub et SonarQube écrits sur le nœud CI (action d'Adam)
+- [X] T020 [US3] Quality Gate `Mobility Gate` et webhook SonarQube vers Jenkins
 - [ ] T021 [US3] Premier pipeline vert de bout en bout, captures Jenkins, Sonar, Docker Hub
 
 ## Phase 5 : US4, Cassandra (P1)
