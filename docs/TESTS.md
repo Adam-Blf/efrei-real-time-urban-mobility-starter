@@ -28,15 +28,17 @@ Tout le reste (`mobility/`, `starter/api/`, `frontend/src/lib/`) entre dans le c
 
 ## Quality Gate `Mobility Gate`
 
-Créée dans SonarQube et assignée au projet `urban-mobility` :
+Créée par l'API SonarQube et assignée au projet `urban-mobility` (webhook `jenkins` vers
+`/sonarqube-webhook/` pour renvoyer le verdict au pipeline) :
 
 | Condition | Seuil bloquant |
 |---|---|
 | Couverture globale | < 80 % |
 | Couverture du nouveau code | < 80 % |
-| Nouveaux bugs | > 0 |
-| Nouvelles vulnérabilités | > 0 |
-| Security hotspots du nouveau code non revus | < 100 % |
+| Note de fiabilité du nouveau code | pire que A |
+| Note de sécurité du nouveau code | pire que A |
+| Note de maintenabilité du nouveau code | pire que A |
+| Security hotspots du nouveau code revus | < 100 % |
 | Duplication du nouveau code | > 3 % |
 
 Le stage Jenkins `Analyse qualité` attend le verdict (`waitForQualityGate abortPipeline: true`) :
