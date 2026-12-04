@@ -23,3 +23,10 @@ Thumbs.db
 *.log
 output/
 snapshots/
+
+# Local databases and build output
+*.db
+coverage.xml
+node_modules/
+dist/
+.scannerwork/
