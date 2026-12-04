@@ -10,11 +10,11 @@ resources:
   - etl-cronjob.yaml
   - frontend.yaml
   - ingress.yaml
+# Constant label on resource metadata only: templates (and Cassandra's immutable
+# volumeClaimTemplates) are left untouched across deployments.
 labels:
   - pairs:
       app.kubernetes.io/part-of: urban-mobility
-      app.kubernetes.io/version: "1.0.0"
-    includeTemplates: true
 images:
   # The Jenkins Deploy stage rewrites newTag with "<version>-<short sha>".
   - name: adamblf/mobility-backend

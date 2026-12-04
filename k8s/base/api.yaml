@@ -29,8 +29,6 @@ spec:
           env:
             - name: DATABASE_URL
               valueFrom: { secretKeyRef: { name: postgres-credentials, key: database-url } }
-            - name: APP_VERSION
-              valueFrom: { fieldRef: { fieldPath: "metadata.labels['app.kubernetes.io/version']" } }
           resources:
             requests: { cpu: 100m, memory: 192Mi }
             limits: { cpu: 500m, memory: 384Mi }

@@ -12,3 +12,4 @@ data:
   WEATHER_LONGITUDE: "2.3522"
   CORS_ORIGINS: "https://mobility.13-39-201-22.sslip.io,https://mobility.beloucif.com"
   LOG_LEVEL: "INFO"
+  APP_VERSION: "1.0.0"
