@@ -1,0 +1,72 @@
+# Jenkins Configuration as Code. Secret values are read from files mounted under
+# /run/secrets/ci on the CI host (created by infra/ci/bootstrap.sh, never committed).
+jenkins:
+  systemMessage: "Urban Mobility CI - pipeline as code (Jenkinsfile on the dev branch)"
+  numExecutors: 2
+  securityRealm:
+    local:
+      allowsSignup: false
+      users:
+        - id: "admin"
+          password: "${readFile:/run/secrets/ci/jenkins-admin-password}"
+  authorizationStrategy:
+    loggedInUsersCanDoAnything:
+      allowAnonymousRead: false
+
+credentials:
+  system:
+    domainCredentials:
+      - credentials:
+          - file:
+              scope: GLOBAL
+              id: "kubeconfig"
+              description: "K3s cluster kubeconfig"
+              fileName: "kubeconfig"
+              secretBytes: "${readFileBase64:/run/secrets/ci/kubeconfig}"
+          - usernamePassword:
+              scope: GLOBAL
+              id: "dockerhub"
+              description: "Docker Hub access token"
+              username: "adamblf"
+              password: "${readFile:/run/secrets/ci/dockerhub-token}"
+          - string:
+              scope: GLOBAL
+              id: "sonar-token"
+              description: "SonarQube analysis token"
+              secret: "${readFile:/run/secrets/ci/sonar-token}"
+
+unclassified:
+  location:
+    url: "${JENKINS_URL}"
+  sonarGlobalConfiguration:
+    buildWrapperEnabled: true
+    installations:
+      - name: "sonarqube"
+        serverUrl: "http://sonarqube:9000"
+        credentialsId: "sonar-token"
+
+jobs:
+  - script: >
+      pipelineJob('urban-mobility') {
+        description('Build, test, analyse, publish and deploy Real-Time Urban Mobility Intelligence')
+        properties {
+          pipelineTriggers {
+            triggers {
+              githubPush()
+              pollSCM { scmpoll_spec('H/2 * * * *') }
+            }
+          }
+        }
+        definition {
+          cpsScm {
+            scm {
+              git {
+                remote { url('https://github.com/Adam-Blf/efrei-real-time-urban-mobility-starter.git') }
+                branch('*/dev')
+              }
+            }
+            scriptPath('Jenkinsfile')
+            lightweight(true)
+          }
+        }
+      }

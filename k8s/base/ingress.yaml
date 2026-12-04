@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: mobility
+  namespace: mobility
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt
+    traefik.ingress.kubernetes.io/router.entrypoints: web,websecure
+spec:
+  ingressClassName: traefik
+  tls:
+    - hosts: [mobility.13-39-201-22.sslip.io]
+      secretName: mobility-tls
+  rules:
+    - host: mobility.13-39-201-22.sslip.io
+      http:
+        paths:
+          - { path: /api, pathType: Prefix, backend: { service: { name: api, port: { number: 8000 } } } }
+          - { path: /health, pathType: Exact, backend: { service: { name: api, port: { number: 8000 } } } }
+          - { path: /docs, pathType: Prefix, backend: { service: { name: api, port: { number: 8000 } } } }
+          - { path: /openapi.json, pathType: Exact, backend: { service: { name: api, port: { number: 8000 } } } }
+          - { path: /, pathType: Prefix, backend: { service: { name: frontend, port: { number: 80 } } } }
