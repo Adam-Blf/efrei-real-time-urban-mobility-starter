@@ -1,0 +1,201 @@
+AWSTemplateFormatVersion: "2010-09-09"
+Description: >-
+  Urban Mobility CI/CD - 3-node K3s cluster (one Cassandra replica per node) and a CI node
+  running Jenkins and SonarQube. Free-plan compatible (m7i-flex.large).
+
+Parameters:
+  AdminCidr:
+    Type: String
+    Description: Public IP allowed for SSH, Kubernetes API and SonarQube (x.x.x.x/32)
+  K3sToken:
+    Type: String
+    NoEcho: true
+    MinLength: 32
+    Description: Shared K3s cluster join token (generated locally, never committed)
+  KeyName:
+    Type: AWS::EC2::KeyPair::KeyName
+    Default: mobility
+  InstanceType:
+    Type: String
+    Default: m7i-flex.large
+  UbuntuAmi:
+    Type: AWS::SSM::Parameter::Value<AWS::EC2::Image::Id>
+    Default: /aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id
+
+Resources:
+  ClusterSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: K3s cluster nodes
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref AdminCidr, Description: SSH admin }
+        - { IpProtocol: tcp, FromPort: 6443, ToPort: 6443, CidrIp: !Ref AdminCidr, Description: K8s API admin }
+        - { IpProtocol: tcp, FromPort: 80, ToPort: 80, CidrIp: 0.0.0.0/0, Description: HTTP ingress }
+        - { IpProtocol: tcp, FromPort: 443, ToPort: 443, CidrIp: 0.0.0.0/0, Description: HTTPS ingress }
+      Tags: [{ Key: Project, Value: urban-mobility }]
+
+  ClusterSelfIngress:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !GetAtt ClusterSG.GroupId
+      IpProtocol: "-1"
+      SourceSecurityGroupId: !GetAtt ClusterSG.GroupId
+      Description: Node to node (flannel, kubelet, Cassandra gossip)
+
+  ClusterFromCI:
+    Type: AWS::EC2::SecurityGroupIngress
+    Properties:
+      GroupId: !GetAtt ClusterSG.GroupId
+      IpProtocol: tcp
+      FromPort: 6443
+      ToPort: 6443
+      SourceSecurityGroupId: !GetAtt CiSG.GroupId
+      Description: Jenkins deploys through the Kubernetes API
+
+  CiSG:
+    Type: AWS::EC2::SecurityGroup
+    Properties:
+      GroupDescription: Jenkins and SonarQube
+      SecurityGroupIngress:
+        - { IpProtocol: tcp, FromPort: 22, ToPort: 22, CidrIp: !Ref AdminCidr, Description: SSH admin }
+        - { IpProtocol: tcp, FromPort: 8080, ToPort: 8080, CidrIp: 0.0.0.0/0, Description: Jenkins UI and GitHub webhook }
+        - { IpProtocol: tcp, FromPort: 9000, ToPort: 9000, CidrIp: !Ref AdminCidr, Description: SonarQube UI admin }
+      Tags: [{ Key: Project, Value: urban-mobility }]
+
+  ServerEIP:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      Tags: [{ Key: Name, Value: mobility-k3s-server }]
+
+  CiEIP:
+    Type: AWS::EC2::EIP
+    Properties:
+      Domain: vpc
+      Tags: [{ Key: Name, Value: mobility-ci }]
+
+  K3sServer:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref UbuntuAmi
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      SecurityGroupIds: [!GetAtt ClusterSG.GroupId]
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 30, VolumeType: gp3, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: mobility-k3s-server }
+        - { Key: Project, Value: urban-mobility }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -eux
+          fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+          echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          curl -sfL https://get.k3s.io | K3S_TOKEN='${K3sToken}' INSTALL_K3S_EXEC="server \
+            --node-name k3s-server --tls-san ${ServerEIP} --write-kubeconfig-mode 600" sh -
+
+  K3sAgent1:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref UbuntuAmi
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      SecurityGroupIds: [!GetAtt ClusterSG.GroupId]
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 30, VolumeType: gp3, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: mobility-k3s-agent-1 }
+        - { Key: Project, Value: urban-mobility }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -eux
+          fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+          echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          until curl -sk https://${K3sServer.PrivateIp}:6443/ping; do sleep 10; done
+          curl -sfL https://get.k3s.io | K3S_URL=https://${K3sServer.PrivateIp}:6443 \
+            K3S_TOKEN='${K3sToken}' INSTALL_K3S_EXEC="agent --node-name k3s-agent-1" sh -
+
+  K3sAgent2:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref UbuntuAmi
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      SecurityGroupIds: [!GetAtt ClusterSG.GroupId]
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 30, VolumeType: gp3, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: mobility-k3s-agent-2 }
+        - { Key: Project, Value: urban-mobility }
+      UserData:
+        Fn::Base64: !Sub |
+          #!/bin/bash
+          set -eux
+          fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+          echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          until curl -sk https://${K3sServer.PrivateIp}:6443/ping; do sleep 10; done
+          curl -sfL https://get.k3s.io | K3S_URL=https://${K3sServer.PrivateIp}:6443 \
+            K3S_TOKEN='${K3sToken}' INSTALL_K3S_EXEC="agent --node-name k3s-agent-2" sh -
+
+  CiNode:
+    Type: AWS::EC2::Instance
+    Properties:
+      ImageId: !Ref UbuntuAmi
+      InstanceType: !Ref InstanceType
+      KeyName: !Ref KeyName
+      SecurityGroupIds: [!GetAtt CiSG.GroupId]
+      BlockDeviceMappings:
+        - DeviceName: /dev/sda1
+          Ebs: { VolumeSize: 40, VolumeType: gp3, DeleteOnTermination: true }
+      Tags:
+        - { Key: Name, Value: mobility-ci }
+        - { Key: Project, Value: urban-mobility }
+      UserData:
+        Fn::Base64: |
+          #!/bin/bash
+          set -eux
+          fallocate -l 4G /swapfile && chmod 600 /swapfile && mkswap /swapfile && swapon /swapfile
+          echo '/swapfile none swap sw 0 0' >> /etc/fstab
+          echo 'vm.max_map_count=524288' > /etc/sysctl.d/99-sonarqube.conf
+          echo 'fs.file-max=131072' >> /etc/sysctl.d/99-sonarqube.conf
+          sysctl --system
+          curl -fsSL https://get.docker.com | sh
+          mkdir -p /opt/ci && touch /opt/ci/.bootstrapped
+
+  ServerEIPAssoc:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt ServerEIP.AllocationId
+      InstanceId: !Ref K3sServer
+
+  CiEIPAssoc:
+    Type: AWS::EC2::EIPAssociation
+    Properties:
+      AllocationId: !GetAtt CiEIP.AllocationId
+      InstanceId: !Ref CiNode
+
+  CostBudget:
+    Type: AWS::Budgets::Budget
+    Properties:
+      Budget:
+        BudgetName: urban-mobility-stack
+        BudgetType: COST
+        TimeUnit: MONTHLY
+        BudgetLimit: { Amount: 150, Unit: USD }
+
+Outputs:
+  ServerPublicIp:
+    Value: !Ref ServerEIP
+  ServerPrivateIp:
+    Value: !GetAtt K3sServer.PrivateIp
+  CiPublicIp:
+    Value: !Ref CiEIP
+  Agent1PrivateIp:
+    Value: !GetAtt K3sAgent1.PrivateIp
+  Agent2PrivateIp:
+    Value: !GetAtt K3sAgent2.PrivateIp
