@@ -51,6 +51,7 @@ def run(
     fetch_vehicles: Callable[[], list[dict[str, Any]]] = get_vehicles,
     fetch_weather: Callable[..., dict[str, Any]] = get_current_weather,
     retry_delay_s: float = 2.0,
+    cassandra_connect: Callable[[], Any] | None = None,
 ) -> IngestResult:
     """Run one ingestion cycle. Never raises: failures are recorded in ingestion_runs."""
     started = time.monotonic()
@@ -83,6 +84,12 @@ def run(
         pg_store.save_weather(engine, snapshot_ts, weather)
 
     cassandra_rows = 0
+    if cassandra_session is None and cassandra_connect is not None:
+        try:
+            cassandra_session = cassandra_connect()
+        except Exception as exc:  # noqa: BLE001 - history must not block current state
+            errors.append(f"cassandra: {exc}")
+            log.error("Cassandra unreachable, history skipped for this snapshot: %s", exc)
     if cassandra_session is not None:
         from mobility import cassandra_store
 
@@ -106,14 +113,16 @@ def main() -> int:  # pragma: no cover - wiring only, exercised in the cluster
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
     settings = get_settings()
     engine = pg_store.make_engine(settings.database_url)
-    session = None
+    connect = None
     if settings.cassandra_hosts:
         from mobility import cassandra_store
 
-        session = cassandra_store.connect(
-            settings.cassandra_hosts, settings.cassandra_keyspace, settings.cassandra_replication_factor
-        )
-    result = run(settings, engine, session)
+        def connect() -> Any:
+            return cassandra_store.connect(
+                settings.cassandra_hosts, settings.cassandra_keyspace, settings.cassandra_replication_factor
+            )
+
+    result = run(settings, engine, cassandra_connect=connect)
     return 0 if result.status != "failed" else 1
 
 

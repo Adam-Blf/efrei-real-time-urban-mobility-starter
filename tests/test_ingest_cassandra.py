@@ -106,3 +106,20 @@ def test_retry_recovers_after_transient_error():
         return ["ok"]
 
     assert ingest._retry(flaky, delay_s=0) == ["ok"]
+
+
+def test_ingest_cassandra_unreachable_at_connect_still_feeds_postgres(engine):
+    def unreachable():
+        raise RuntimeError("NoHostAvailable: Unable to connect to any servers")
+
+    result = ingest.run(settings(), engine, None, lambda: RAW_VEHICLES, lambda lat, lon: WEATHER_PAYLOAD, 0,
+                        cassandra_connect=unreachable)
+    assert result.status == "partial" and "cassandra" in result.error and result.cassandra_rows == 0
+    assert queries.kpis(engine, VehicleFilter())["total"] == 6
+
+
+def test_ingest_connects_lazily_to_cassandra(engine):
+    session = FakeSession()
+    result = ingest.run(settings(), engine, None, lambda: RAW_VEHICLES, lambda lat, lon: WEATHER_PAYLOAD, 0,
+                        cassandra_connect=lambda: session)
+    assert result.status == "success" and result.cassandra_rows == 6
