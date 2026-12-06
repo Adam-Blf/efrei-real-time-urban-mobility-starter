@@ -3,7 +3,7 @@
 La vidéo livrée (`urban-mobility-demo.mp4`, 10 min 12 s, 1920x1080, H.264) est montée à partir de
 captures réelles de l'infrastructure en production et de sorties de commandes réellement exécutées,
 avec sous-titres en français. Elle n'est pas versionnée dans Git (fichier binaire de 12 Mo) : elle est
-transmise avec la remise. Le build Jenkins #15 (commit `113a4c8`) a été déclenché pendant sa
+consultable sur https://drive.google.com/file/d/13iVWvtCTowT4eCENSytXJ_SoUWAuqFe5/view?usp=sharing. Le build Jenkins #15 (commit `113a4c8`) a été déclenché pendant sa
 préparation et apparaît en cours dans la séquence Jenkins (`docs/evidence/10-jenkins-build-15-en-cours.png`).
 
 | Temps | Séquence | À l'écran | Message clé |

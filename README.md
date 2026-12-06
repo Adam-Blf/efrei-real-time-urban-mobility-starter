@@ -100,7 +100,7 @@ Variables d'environnement : [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 | [DEPLOYMENT.md](docs/DEPLOYMENT.md) | Infrastructure AWS, K3s, déploiement, mise à jour, rollback |
 | [CASSANDRA.md](docs/CASSANDRA.md) | Keyspace RF=3, topologie, RF vs CL, protocole et résultats des scénarios |
 | [MONITORING.md](docs/MONITORING.md) | Prometheus, Grafana, lecture des indicateurs |
-| [DEMO.md](docs/DEMO.md) | Déroulé de la vidéo de 10 minutes |
+| [DEMO.md](docs/DEMO.md) | Déroulé de la vidéo de 10 minutes ([la vidéo](https://drive.google.com/file/d/13iVWvtCTowT4eCENSytXJ_SoUWAuqFe5/view?usp=sharing)) |
 | [CONFORMITE.md](docs/CONFORMITE.md) | Exigence par exigence du cahier des charges, avec sa preuve |
 | [evidence/](docs/evidence) | Preuves d'exécution : journal Jenkins, SonarQube, Prometheus, état du cluster, captures |
 
