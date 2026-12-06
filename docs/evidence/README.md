@@ -10,6 +10,8 @@
 | `07-jenkins-build-8.png` | Premier build vert de bout en bout |
 | `08-sonarqube.png` | Quality Gate Passed, couverture 95,4 % (seuil 80 %) |
 | `09-grafana.png` | Supervision technique : pods, Cassandra, ingestion, ressources |
+| `11-fiche-vehicule.png` | Fiche de détail ouverte au clic sur un vélo de la carte |
+| `docker-hub-pull-run.md` | Images Docker Hub tirées et exécutées sur un hôte distinct du CI |
 | `10-jenkins-build-15-en-cours.png` | Build #15 déclenché par un push sur `dev`, capturé en cours (étape Build Docker) |
 | `jenkins-builds.txt`, `jenkins-build-8.log` | Historique et journal complet d'un pipeline vert |
 | `sonarqube.txt` | Statut de la Quality Gate et mesures via l'API |

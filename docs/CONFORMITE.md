@@ -118,7 +118,7 @@ Voir `docs/PIPELINE.md`.
 | Images reproductibles, éléments inutiles limités | multi-étapes, `.dockerignore`, utilisateurs non root |
 | Tags explicites et traçables | `1.0.0-<sha>` et `1.0.0`, labels OCI |
 | Publication sur Docker Hub | pages Docker Hub en capture |
-| Récupérables et exécutables sur un environnement distinct | les nœuds K3s tirent les images depuis Docker Hub (`docs/evidence/cluster-state.md`) |
+| Récupérables et exécutables sur un environnement distinct | `docs/evidence/docker-hub-pull-run.md` (pull et exécution sur un nœud distinct du CI), les nœuds K3s tirent les images depuis Docker Hub |
 | Aucun secret dans les images ni le dépôt | `.dockerignore`, Secrets K8s et fichiers CI hors Git |
 
 ### 5.7 Kubernetes sur cloud
@@ -183,7 +183,7 @@ Voir `docs/PIPELINE.md`.
 | Images Docker | https://hub.docker.com/r/adamblf/mobility-backend, https://hub.docker.com/r/adamblf/mobility-frontend |
 | Déploiement Kubernetes | `k8s/`, `docs/DEPLOYMENT.md`, `docs/evidence/cluster-state.md` |
 | Cassandra | `docs/CASSANDRA.md`, `cassandra/` |
-| Dashboard métier | URL de démo, `docs/evidence/01-dashboard.png`, `02-dashboard-critiques.png` |
+| Dashboard métier | URL de démo, `docs/evidence/01-dashboard.png`, `02-dashboard-critiques.png`, `11-fiche-vehicule.png` |
 | Monitoring | `monitoring/`, `docs/MONITORING.md`, `docs/evidence/09-grafana.png`, `docs/evidence/prometheus.md` |
 | Documentation | `README.md`, `docs/` |
 | Vidéo de 10 minutes | https://drive.google.com/file/d/13iVWvtCTowT4eCENSytXJ_SoUWAuqFe5/view?usp=sharing, déroulé dans `docs/DEMO.md` |
