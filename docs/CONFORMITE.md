@@ -186,7 +186,7 @@ Voir `docs/PIPELINE.md`.
 | Dashboard métier | URL de démo, `docs/evidence/01-dashboard.png`, `02-dashboard-critiques.png` |
 | Monitoring | `monitoring/`, `docs/MONITORING.md`, `docs/evidence/09-grafana.png`, `docs/evidence/prometheus.md` |
 | Documentation | `README.md`, `docs/` |
-| Vidéo de 10 minutes | à enregistrer, déroulé dans `docs/DEMO.md` |
+| Vidéo de 10 minutes | https://drive.google.com/file/d/13iVWvtCTowT4eCENSytXJ_SoUWAuqFe5/view?usp=sharing, déroulé dans `docs/DEMO.md` |
 
 ## 8. Règles de remise
 
