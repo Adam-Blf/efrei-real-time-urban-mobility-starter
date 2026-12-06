@@ -155,12 +155,17 @@ PY
             kubectl -n mobility get pods,svc,pvc,endpoints -o wide
             kubectl -n mobility get deploy api -o jsonpath='{.spec.template.spec.containers[0].image}{"\\n"}' | grep -q "$IMAGE_TAG"
             kubectl -n mobility exec cassandra-0 -- nodetool status | grep -c '^UN' | grep -q 3
-            for i in $(seq 1 20); do
-              curl -fsS "$PUBLIC_URL/health" && break
+            # The public URL must serve the version just deployed, with its database up
+            # (retry while Traefik reloads the ingress and old pods drain).
+            EXPECTED="\\"version\\":\\"$IMAGE_TAG\\",\\"database\\":\\"up\\""
+            for i in $(seq 1 30); do
+              BODY=$(curl -fsS "$PUBLIC_URL/health" || true)
+              echo "$BODY" | grep -q "$EXPECTED" && break
               sleep 6
             done
-            curl -fsS "$PUBLIC_URL/health" | grep -q '"database":"up"'
-            curl -fsS -o /dev/null "$PUBLIC_URL/"
+            echo "$BODY"
+            echo "$BODY" | grep -q "$EXPECTED"
+            curl -fsS "$PUBLIC_URL/" | grep -q '<div id="root">'
           '''
         }
       }
