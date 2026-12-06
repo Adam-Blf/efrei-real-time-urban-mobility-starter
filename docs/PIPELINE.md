@@ -46,6 +46,10 @@ Vérification ->  {"status":"ok","version":"1.0.0-e2c872b","database":"up"}
 | #4, #5 | Analyse | `report-task.txt` hors du workspace, continuation de ligne | `sonar.working.directory` fixé |
 | #6 | Publication | token Docker Hub sans droit d'écriture | nouveau token Read, Write, Delete |
 | #7 | Déploiement | label de version dans les `volumeClaimTemplates`, immuables | version déplacée dans la ConfigMap |
+| #11, #12 | Vérification | route Traefik `Exact` obsolète sur `/health`, l'URL publique servait encore l'ancienne version | chemins `Prefix`, vérification stricte de la version publique |
+
+Builds verts suivants : #9, #10, #13, #14, #15 (le #15, commit `113a4c8`, est capturé en cours dans
+`docs/evidence/10-jenkins-build-15-en-cours.png`). Historique complet : `docs/evidence/jenkins-builds.txt`.
 
 Chaque échec a bloqué la suite du pipeline : rien n'a été publié ni déployé tant que l'étape
 précédente n'était pas verte.

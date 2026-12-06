@@ -1,5 +1,11 @@
 # Déroulé de la vidéo (10 minutes)
 
+La vidéo livrée (`urban-mobility-demo.mp4`, 10 min 12 s, 1920x1080, H.264) est montée à partir de
+captures réelles de l'infrastructure en production et de sorties de commandes réellement exécutées,
+avec sous-titres en français. Elle n'est pas versionnée dans Git (fichier binaire de 12 Mo) : elle est
+transmise avec la remise. Le build Jenkins #15 (commit `113a4c8`) a été déclenché pendant sa
+préparation et apparaît en cours dans la séquence Jenkins (`docs/evidence/10-jenkins-build-15-en-cours.png`).
+
 | Temps | Séquence | À l'écran | Message clé |
 |---|---|---|---|
 | 0:00 à 1:00 | Projet et architecture | README, schéma Mermaid | Dott + Open-Meteo, ETL, PostgreSQL + Cassandra, API, React, K3s sur AWS |
