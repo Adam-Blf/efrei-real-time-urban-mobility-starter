@@ -16,6 +16,7 @@ K3s de 3 nœuds AWS, supervisés par Prometheus et Grafana.
 | Grafana (supervision) | https://grafana.13-39-201-22.sslip.io (identifiants fournis à part) |
 | Jenkins | http://51.44.125.162:8080 (identifiants fournis à part) |
 | SonarQube | http://51.44.125.162:9000 (accès restreint à l'IP d'administration) |
+| Pipeline vert de référence | build #8, version `1.0.0-e2c872b` ([journal](docs/evidence/jenkins-build-8.log)) |
 | Images Docker Hub | [adamblf/mobility-backend](https://hub.docker.com/r/adamblf/mobility-backend), [adamblf/mobility-frontend](https://hub.docker.com/r/adamblf/mobility-frontend) |
 
 ## Architecture
@@ -100,6 +101,8 @@ Variables d'environnement : [docs/CONFIGURATION.md](docs/CONFIGURATION.md).
 | [CASSANDRA.md](docs/CASSANDRA.md) | Keyspace RF=3, topologie, RF vs CL, protocole et résultats des scénarios |
 | [MONITORING.md](docs/MONITORING.md) | Prometheus, Grafana, lecture des indicateurs |
 | [DEMO.md](docs/DEMO.md) | Déroulé de la vidéo de 10 minutes |
+| [CONFORMITE.md](docs/CONFORMITE.md) | Exigence par exigence du cahier des charges, avec sa preuve |
+| [evidence/](docs/evidence) | Preuves d'exécution : journal Jenkins, SonarQube, Prometheus, état du cluster, captures |
 
 ## Code externe réutilisé
 

@@ -1,0 +1,64 @@
+## Quality Gate (api/qualitygates/project_status)
+{
+    "projectStatus": {
+        "status": "OK",
+        "conditions": [
+            {
+                "status": "OK",
+                "metricKey": "new_reliability_rating",
+                "comparator": "GT",
+                "errorThreshold": "1",
+                "actualValue": "1"
+            },
+            {
+                "status": "OK",
+                "metricKey": "new_security_rating",
+                "comparator": "GT",
+                "errorThreshold": "1",
+                "actualValue": "1"
+            },
+            {
+                "status": "OK",
+                "metricKey": "new_maintainability_rating",
+                "comparator": "GT",
+                "errorThreshold": "1",
+                "actualValue": "1"
+            },
+            {
+                "status": "OK",
+                "metricKey": "coverage",
+                "comparator": "LT",
+                "errorThreshold": "80",
+                "actualValue": "95.3"
+            }
+        ],
+        "ignoredConditions": false,
+        "period": {
+            "mode": "PREVIOUS_VERSION",
+            "date": "2026-12-04T17:17:34+0000",
+            "parameter": "1.0.0-e2c872b"
+        },
+        "caycStatus": "over-compliant"
+    }
+}
+
+## Mesures (api/measures/component)
+coverage = 95.3
+bugs = 0
+lines_to_cover = 665
+duplicated_lines_density = 0.0
+code_smells = 0
+tests = 69
+uncovered_lines = 33
+ncloc = 1655
+vulnerabilities = 0
+security_hotspots = 0
+
+## Quality Gate definition
+new_coverage LT 80
+new_duplicated_lines_density GT 3
+new_security_hotspots_reviewed LT 100
+coverage LT 80
+new_reliability_rating GT 1
+new_security_rating GT 1
+new_maintainability_rating GT 1

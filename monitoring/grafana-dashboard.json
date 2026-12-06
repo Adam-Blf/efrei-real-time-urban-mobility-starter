@@ -6,7 +6,7 @@
   ],
   "timezone": "Europe/Paris",
   "schemaVersion": 39,
-  "version": 1,
+  "version": 2,
   "refresh": "30s",
   "time": {
     "from": "now-6h",
@@ -17,7 +17,7 @@
       "id": 1,
       "type": "stat",
       "title": "Pods mobility non prêts",
-      "description": "Un pod indisponible apparaît ici en rouge",
+      "description": "Pods en cours d'exécution mais non prêts (les jobs ETL terminés sont exclus)",
       "datasource": {
         "type": "prometheus",
         "uid": "prometheus"
@@ -35,7 +35,7 @@
             "type": "prometheus",
             "uid": "prometheus"
           },
-          "expr": "sum(kube_pod_status_ready{namespace=\"mobility\",condition=\"false\"}) or vector(0)",
+          "expr": "sum(kube_pod_status_ready{namespace=\"mobility\",condition=\"false\"} * on (namespace, pod) group_left () (kube_pod_status_phase{namespace=\"mobility\",phase=\"Running\"} == 1)) or vector(0)",
           "legendFormat": ""
         }
       ],

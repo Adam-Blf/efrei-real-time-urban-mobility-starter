@@ -11,7 +11,7 @@
 | Clients du starter | pytest | `tests/test_dott_api.py`, `tests/test_weather_api.py` | découverte GBFS, erreurs |
 | Dashboard | Vitest | `frontend/src/lib/lib.test.ts` | seuils et couleurs, construction des requêtes, formats, client API |
 
-Résultat au 04/12/2026 : 69 tests pytest et 21 tests Vitest, tous verts.
+Résultat au 06/12/2026 : 71 tests pytest et 21 tests Vitest, tous verts.
 
 Mesure SonarQube de l'analyse lancée par Jenkins (build 6, version `1.0.0-18bd730`) :
 
