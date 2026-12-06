@@ -22,13 +22,30 @@ Le tag `1.0.0-9dff831` relie l'image au commit `9dff831`. Les labels OCI
 est exposée par `/health`. SonarQube reçoit `sonar.projectVersion` = tag et
 `sonar.scm.revision` = commit : l'analyse correspond exactement à la version déployée.
 
-## Exemple de lecture
+## Premier pipeline vert : build #8 (04/12/2026, 17:16 UTC)
+
+Déclenché par la scrutation du dépôt après le push du commit `e2c872b` sur `dev`.
 
 ```
-Checkout  ->  #12 1.0.0-9dff831
-Tests     ->  69 passed (89 %), 21 passed (vitest)
-Quality   ->  Quality Gate status: OK
-Publish   ->  adamblf/mobility-backend:1.0.0-9dff831 pushed
-Deploy    ->  deployment "api" successfully rolled out
-Verify    ->  {"status":"ok","version":"1.0.0-9dff831","database":"up"}
+Checkout     ->  #8 1.0.0-e2c872b
+Tests        ->  69 passed (pytest), 21 passed (vitest)
+Analyse      ->  coverage 95.3 (OK, seuil LT 80) ... Quality Gate status: OK
+Build        ->  adamblf/mobility-backend:1.0.0-e2c872b, adamblf/mobility-frontend:1.0.0-e2c872b
+Publication  ->  push des tags 1.0.0-e2c872b et 1.0.0 sur Docker Hub
+Déploiement  ->  kubectl apply -k k8s/base, deployments "api" et "frontend" successfully rolled out
+Vérification ->  {"status":"ok","version":"1.0.0-e2c872b","database":"up"}
 ```
+
+## Historique des échecs corrigés
+
+| Build | Étape | Cause | Correctif |
+|---|---|---|---|
+| #1 | Checkout | lecture légère du Jenkinsfile incompatible avec `*/dev` | `lightweight(false)` |
+| #2 | Build | client `docker` absent de l'image Jenkins (Debian trixie) | CLI et buildx copiés depuis `docker:cli` |
+| #3 | Analyse | `waitForQualityGate` sans identifiant de tâche (scanner conteneurisé) | contrôle explicite par l'API SonarQube |
+| #4, #5 | Analyse | `report-task.txt` hors du workspace, continuation de ligne | `sonar.working.directory` fixé |
+| #6 | Publication | token Docker Hub sans droit d'écriture | nouveau token Read, Write, Delete |
+| #7 | Déploiement | label de version dans les `volumeClaimTemplates`, immuables | version déplacée dans la ConfigMap |
+
+Chaque échec a bloqué la suite du pipeline : rien n'a été publié ni déployé tant que l'étape
+précédente n'était pas verte.

@@ -34,7 +34,8 @@
 - [X] T018 [US3] Manifests K8s (kustomize), cert-manager, Secret PostgreSQL hors Git
 - [X] T019 [US3] Tokens Docker Hub et SonarQube écrits sur le nœud CI (action d'Adam)
 - [X] T020 [US3] Quality Gate `Mobility Gate` et webhook SonarQube vers Jenkins
-- [ ] T021 [US3] Premier pipeline vert de bout en bout, captures Jenkins, Sonar, Docker Hub
+- [X] T021 [US3] Premier pipeline vert de bout en bout (build #8, `1.0.0-e2c872b`)
+- [ ] T021b Captures Jenkins, SonarQube, Docker Hub, dashboard, Grafana
 
 ## Phase 5 : US4, Cassandra (P1)
 

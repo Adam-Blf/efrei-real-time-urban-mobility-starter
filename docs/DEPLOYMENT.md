@@ -75,8 +75,14 @@ kubectl apply -k k8s/base
 Pour un retour durable, faire `git revert` du commit fautif sur `dev` : le pipeline reconstruit
 et redéploie une version saine, testée et analysée.
 
-## 7. Arrêt et coûts
+## 7. Arrêt, redémarrage et coûts
 
-4 instances `m7i-flex.large` (environ 0,10 $/h chacune) sur crédits AWS. Arrêt complet :
-`aws ec2 stop-instances` sur les 4 instances (les volumes et les données sont conservés).
-Suppression : `aws cloudformation delete-stack --stack-name urban-mobility-v2`.
+4 instances `m7i-flex.large` (environ 0,10 $/h chacune) sur crédits AWS.
+
+```bash
+bash infra/aws/power.sh status
+bash infra/aws/power.sh stop     # volumes, données et IP élastiques conservés
+bash infra/aws/power.sh start    # K3s, Cassandra et la CI repartent seuls en 3 minutes environ
+```
+
+Suppression définitive : `aws cloudformation delete-stack --stack-name urban-mobility-v2`.
