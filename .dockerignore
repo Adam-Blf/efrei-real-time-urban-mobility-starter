@@ -6,7 +6,6 @@ frontend/dist
 tests
 specs
 .specify
-
 docs
 k8s
 infra

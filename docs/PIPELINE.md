@@ -17,14 +17,14 @@ secours, scrutation du dépôt toutes les 2 minutes.
 
 ## Traçabilité
 
-Le tag `1.0.0-9dff831` relie l'image au commit `9dff831`. Les labels OCI
+Le tag `1.0.0-9dff831` relie l'image au commit `b0254ac`. Les labels OCI
 `org.opencontainers.image.revision` et `version` sont aussi posés dans l'image, et la version
 est exposée par `/health`. SonarQube reçoit `sonar.projectVersion` = tag et
 `sonar.scm.revision` = commit : l'analyse correspond exactement à la version déployée.
 
 ## Premier pipeline vert : build #8 (04/12/2026, 17:16 UTC)
 
-Déclenché par la scrutation du dépôt après le push du commit `e2c872b` sur `dev`.
+Déclenché par la scrutation du dépôt après le push du commit `c33517e` sur `dev`.
 
 ```
 Checkout     ->  #8 1.0.0-e2c872b
@@ -48,7 +48,7 @@ Vérification ->  {"status":"ok","version":"1.0.0-e2c872b","database":"up"}
 | #7 | Déploiement | label de version dans les `volumeClaimTemplates`, immuables | version déplacée dans la ConfigMap |
 | #11, #12 | Vérification | route Traefik `Exact` obsolète sur `/health`, l'URL publique servait encore l'ancienne version | chemins `Prefix`, vérification stricte de la version publique |
 
-Builds verts suivants : #9, #10, #13, #14, #15 (le #15, commit `113a4c8`, est capturé en cours dans
+Builds verts suivants : #9, #10, #13, #14, #15 (le #15, commit `5281661`, est capturé en cours dans
 `docs/evidence/10-jenkins-build-15-en-cours.png`). Historique complet : `docs/evidence/jenkins-builds.txt`.
 
 Chaque échec a bloqué la suite du pipeline : rien n'a été publié ni déployé tant que l'étape

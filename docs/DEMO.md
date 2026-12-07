@@ -4,7 +4,7 @@ La vidéo livrée (`urban-mobility-demo.mp4`, 9 min 46 s, 1920x1080, H.264) alte
 en direct sur l'infrastructure en production (dashboard, API, SonarQube, Jenkins, Docker Hub, Grafana),
 des captures réelles et des sorties de commandes réellement exécutées (tests, kubectl, Cassandra),
 avec sous-titres en français. Elle n'est pas versionnée dans Git (fichier binaire de 12 Mo) : elle est
-consultable sur https://drive.google.com/file/d/13iVWvtCTowT4eCENSytXJ_SoUWAuqFe5/view?usp=sharing. Le build Jenkins #15 (commit `113a4c8`) a été déclenché pendant sa
+consultable sur https://drive.google.com/file/d/13iVWvtCTowT4eCENSytXJ_SoUWAuqFe5/view?usp=sharing. Le build Jenkins #15 (commit `5281661`) a été déclenché pendant sa
 préparation et apparaît en cours dans la séquence Jenkins (`docs/evidence/10-jenkins-build-15-en-cours.png`).
 
 | Temps | Séquence | À l'écran | Message clé |

@@ -18,7 +18,7 @@ version révisée du 04/12/2026. Chaque ligne renvoie à l'exigence et à sa pre
 | Solution sécurisée, documentée, reproductible | Secrets hors Git, docs complètes, infra as code | `docs/CONFIGURATION.md`, `docs/DEPLOYMENT.md`, `infra/aws/stack.yaml` |
 
 **Résultat attendu** (un push déclenche tests, qualité, images et déploiement) : obtenu.
-Le push de `e2c872b` sur `dev` a produit le build #8, vert de bout en bout, publié
+Le push de `c33517e` sur `dev` a produit le build #8, vert de bout en bout, publié
 `1.0.0-e2c872b` et déployé sur le cluster (`/health` renvoie cette version).
 
 ## 2. Sujet, périmètre et données
@@ -40,7 +40,7 @@ Le push de `e2c872b` sur `dev` a produit le build #8, vert de bout en bout, publ
 | Exigence | Réalisation |
 |---|---|
 | Fork personnel du dépôt de référence | `Adam-Blf/efrei-real-time-urban-mobility-starter` |
-| Travail sur la branche `dev`, push réguliers | `dev` suivie par Jenkins ; branche de fonctionnalitéfusionnée en avance rapide |
+| Travail sur la branche `dev`, push réguliers | `dev` suivie par Jenkins ; branche de fonctionnalité fusionnée en avance rapide |
 | Dépôt accessible au formateur | fork public |
 
 ## 4. Architecture cible

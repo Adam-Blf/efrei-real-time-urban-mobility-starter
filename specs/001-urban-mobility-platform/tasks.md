@@ -6,7 +6,7 @@
 ## Phase 1 : Setup
 
 - [X] T001 Fork, clone, branche `001-urban-mobility-platform` depuis `dev`
-- [X] T002 constitution, spec clarifiée, plan
+- [X] T002 Constitution, spec clarifiée, plan
 - [X] T003 `.gitattributes` (LF), `.gitignore`, `.dockerignore`, `requirements*.txt`, `VERSION`
 
 ## Phase 2 : Fondations (bloquant)

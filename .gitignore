@@ -15,9 +15,12 @@ venv/
 
 # IDE / OS
 .vscode/
-.idea/
-.DS_Store
+.idea/.DS_Store
 Thumbs.db
+
+# État local d'outillage
+.specify/
+AGENTS.md
 
 # Données générées
 *.log
