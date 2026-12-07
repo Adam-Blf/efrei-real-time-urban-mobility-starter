@@ -13,7 +13,7 @@
 
 Résultat au 06/12/2026 : 71 tests pytest et 21 tests Vitest, tous verts.
 
-Mesure SonarQube de l'analyse lancée par Jenkins (build 6, version `1.0.0-18bd730`) :
+Mesure SonarQube de l'analyse lancée par Jenkins (build 6) :
 
 | Indicateur | Valeur |
 |---|---|

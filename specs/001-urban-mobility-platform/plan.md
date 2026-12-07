@@ -6,19 +6,19 @@
 
 Collecte Dott GBFS + Open-Meteo toutes les 5 min (CronJob), ETL Pandas, écriture PostgreSQL
 (état courant + agrégats) et Cassandra (snapshots, RF=3), API FastAPI, dashboard React TS,
-le tout livré par Jenkins (pytest + SonarQube + buildx arm64 + Docker Hub + kubectl) sur K3s
-dans une VM Oracle Ampere A1, supervisé par Prometheus et Grafana.
+le tout livré par Jenkins (pytest + SonarQube + `docker build` amd64 + Docker Hub + kubectl)
+sur un cluster K3s de 3 nœuds EC2 AWS, supervisé par Prometheus et Grafana.
 
 ## Technical Context
 
 **Language/Version**: Python 3.12, TypeScript 5 (Node 22 pour le build)
-**Primary Dependencies**: requests, pandas, SQLAlchemy 2 (Core) + psycopg 3, cassandra-driver, FastAPI, prometheus-fastapi-instrumentator ; React 18, Vite, Recharts, React Leaflet
+**Primary Dependencies**: requests, pandas, SQLAlchemy 2 (Core) + psycopg 3, cassandra-driver, FastAPI, prometheus-fastapi-instrumentator ; React 19, Vite, Recharts, React Leaflet
 **Storage**: PostgreSQL 16 (état courant, agrégats, météo) ; Cassandra 4.1 (snapshots véhicules)
 **Testing**: pytest + pytest-cov (coverage.xml pour Sonar), SQLite en mémoire pour la couche SQL, faux session Cassandra ; Vitest pour les fonctions pures du front
-**Target Platform**: K3s sur Ubuntu 24.04 arm64
+**Target Platform**: K3s sur Ubuntu 24.04 amd64 (EC2 `m7i-flex.large`)
 **Project Type**: web application (backend + ETL + frontend)
 **Performance Goals**: `/api/v1/vehicles` filtré < 500 ms pour 5 000 véhicules ; ingestion < 60 s
-**Constraints**: 24 Go RAM pour tout (K3s, 3 Cassandra à 1 Go de heap, Jenkins, SonarQube) ; arm64 ; zéro secret versionné
+**Constraints**: 4 instances `m7i-flex.large` (2 vCPU, 8 Go chacune), 3 Cassandra à 1 Go de heap ; zéro secret versionné
 **Scale/Scope**: environ 5 000 véhicules par snapshot, 288 snapshots par jour
 
 ## Constitution Check
@@ -44,7 +44,7 @@ mobility/                 # package Python unique (ETL + API)
   ingest.py               # orchestration ETL (point d'entrée CronJob)
   api/app.py, routes.py, schemas.py, deps.py
 frontend/                 # Vite + React + TS
-docker/                   # Dockerfile.api, Dockerfile.etl, Dockerfile.frontend, nginx.conf
+docker/                   # backend.Dockerfile (API + ETL), frontend.Dockerfile, nginx.conf
 k8s/                      # namespace, postgres, cassandra, api, etl-cronjob, frontend, ingress
 monitoring/               # values Prometheus/Grafana, dashboard JSON
 cassandra/                # scénarios de cohérence (script + résultats)
@@ -68,5 +68,5 @@ clustering DESC sur `snapshot_ts` : partition par jour, lecture d'une journée t
 
 | Écart | Raison | Alternative rejetée |
 |---|---|---|
-| 3 pods Cassandra sur une seule VM | Free Tier = une VM 24 Go | 3 VM : hors quota gratuit |
-| Jenkins hors K3s (Docker) | Jenkins a besoin du socket Docker pour buildx | Kaniko : plus lent, plus fragile en 57 h |
+| 3 pods Cassandra sur 3 nœuds | Anti-affinité par `kubernetes.io/hostname`, un pod par machine | 3 pods sur un seul nœud : réplication seulement théorique |
+| Jenkins hors K3s (Docker) | Jenkins a besoin du moteur Docker pour construire et pousser les images | Kaniko : plus lent, plus fragile en 57 h |

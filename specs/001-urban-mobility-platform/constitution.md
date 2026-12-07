@@ -44,9 +44,10 @@ au plus, une responsabilité par module. Pas de dépendance non justifiée.
 
 - Python 3.12, Pandas, FastAPI, PostgreSQL 16, Cassandra 4.1 (StatefulSet 3 réplicas, RF=3).
 - Dashboard React + TypeScript (Vite), carte Leaflet, aucune ressource CDN : tout en local.
-- Images multi-arch `linux/arm64` (VM Oracle Ampere A1) via `docker buildx`.
-- Cluster K3s sur VM Oracle Cloud, exposition HTTPS `mobility.beloucif.com` via Traefik.
-- Jenkins et SonarQube en conteneurs sur la même VM.
+- Images `linux/amd64` construites par `docker build` sur le nœud CI, taguées `<version>-<sha court>`.
+- Cluster K3s de 3 nœuds sur AWS `eu-west-3` (`m7i-flex.large`), exposition HTTPS
+  `mobility.13-39-201-22.sslip.io` via Traefik et cert-manager.
+- Jenkins et SonarQube en conteneurs Docker Compose sur un nœud CI distinct du cluster.
 
 ## Flux de travail
 
@@ -60,4 +61,4 @@ au plus, une responsabilité par module. Pas de dépendance non justifiée.
 Cette constitution prime sur les autres pratiques du dépôt. Toute modification est datée,
 versionnée et justifiée. Chaque plan vérifie sa conformité aux principes I à VI.
 
-**Version**: 1.0.0 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-04
+**Version**: 1.0.1 | **Ratified**: 2026-12-04 | **Last Amended**: 2026-12-07

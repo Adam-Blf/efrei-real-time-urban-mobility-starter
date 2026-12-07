@@ -12,11 +12,11 @@
 
 ### Session 2026-12-04
 
-- Q: Infrastructure distante ? A: VM Oracle Cloud Free Tier Ampere A1 (4 OCPU, 24 Go, arm64), compte existant, VM à créer.
-- Q: Jenkins et SonarQube ? A: conteneurs sur la même VM que le cluster K3s.
+- Q: Infrastructure distante ? A: 4 instances EC2 sur AWS `eu-west-3` (`m7i-flex.large`, 2 vCPU, 8 Go, amd64) créées par CloudFormation : 3 pour K3s, une pour la CI.
+- Q: Jenkins et SonarQube ? A: conteneurs Docker Compose sur le nœud CI, hors du cluster K3s.
 - Q: Technologie du dashboard ? A: React + TypeScript.
 - Q: Registre ? A: Docker Hub, identifiant `adamblf`.
-- Q: Exposition ? A: `mobility.beloucif.com` en HTTPS (Traefik K3s + Let's Encrypt).
+- Q: Exposition ? A: `mobility.13-39-201-22.sslip.io` en HTTPS (Traefik K3s + cert-manager Let's Encrypt).
 - Q: Co-auteur Git ? A: aucun, projet strictement individuel.
 - Q: Échéance ? A: environ 57 h à compter du 04/12/2026 (remise le 06/12/2026 au soir).
 - Constat sur la source réelle : GBFS 2.3, un seul type `dott_bicycle` (form factor bicycle, assistance électrique, `max_range_meters` 100 000), `current_fuel_percent` en fraction 0-1, `current_range_meters` en mètres, TTL 300 s, environ 5 000 véhicules.
@@ -63,7 +63,7 @@ et les KPI correspondent aux agrégats SQL.
 ### User Story 3 - Livrer chaque commit automatiquement (Priority: P1)
 
 Le développeur pousse sur `dev` ; Jenkins teste, mesure la couverture, passe l'analyse
-SonarQube, bloque si le Quality Gate échoue, construit et publie les images arm64 taguées
+SonarQube, bloque si le Quality Gate échoue, construit et publie les images amd64 taguées
 `<version>-<sha>` sur Docker Hub, met à jour le cluster K3s et vérifie les workloads.
 
 **Why this priority**: c'est l'objet même du module.
@@ -126,10 +126,10 @@ disponibilité de l'API et des nœuds Cassandra, et repère un pod indisponible.
 - **FR-004**: La disponibilité estimée DOIT être `not is_disabled and not is_reserved`, libellée « estimée ».
 - **FR-005**: L'API FastAPI DOIT exposer `/health`, `/api/v1/kpis`, `/api/v1/vehicles` (filtres batterie min/max, autonomie min/max, disponibilité, type, limite), `/api/v1/vehicles/{id}`, `/api/v1/stats/battery-distribution`, `/api/v1/stats/range-distribution`, `/api/v1/stats/status`, `/api/v1/timeseries` (période), `/api/v1/weather/latest`, `/metrics`, documentés en OpenAPI.
 - **FR-006**: Les erreurs API DOIVENT renvoyer un JSON `{"detail": ...}` sans stack trace.
-- **FR-007**: Le dashboard React TS DOIT afficher les 7 KPI, 5 graphiques, une carte Leaflet colorée (rouge < 20, orange 20-40, vert >= 40) avec fiche au clic, les filtres demandés, le rafraîchissement automatique et manuel, la date de dernière ingestion et un raccourci « Critiques < 20 % ».
+- **FR-007**: Le dashboard React TS DOIT afficher les 8 indicateurs (les 7 exigés plus les faibles 20 à 40 %), 5 graphiques, une carte Leaflet colorée (rouge < 20, orange 20-40, vert >= 40) avec fiche au clic, les filtres demandés, le rafraîchissement automatique et manuel, la date de dernière ingestion et un raccourci « Critiques < 20 % ».
 - **FR-008**: Les tests DOIVENT couvrir ETL, règles métier, endpoints et cas d'erreur, couverture >= 80 % visible dans SonarQube.
 - **FR-009**: Le Jenkinsfile DOIT enchaîner Checkout, Préparation, Tests, Analyse SonarQube + Quality Gate bloquant, Build, Publication Docker Hub, Déploiement K3s, Vérification.
-- **FR-010**: Les images DOIVENT être arm64, taguées `<semver>-<sha court>`, sans secret.
+- **FR-010**: Les images DOIVENT être amd64, taguées `<semver>-<sha court>`, sans secret.
 - **FR-011**: Les manifests DOIVENT utiliser Deployments, Services, ConfigMaps, Secrets (hors Git), probes, ressources, StatefulSet Cassandra à 3 réplicas avec service headless et PVC.
 - **FR-012**: Prometheus DOIT scraper l'API, les nœuds, kube-state-metrics et Cassandra ; Grafana DOIT fournir au moins un tableau de supervision versionné.
 - **FR-013**: La documentation DOIT couvrir architecture, installation, variables, pipeline, credentials (sans valeurs), Docker Hub, déploiement, rollback, Cassandra et scénarios, monitoring.
@@ -142,7 +142,7 @@ disponibilité de l'API et des nœuds Cassandra, et repère un pod indisponible.
 
 ## Success Criteria *(mandatory)*
 
-- **SC-001**: Un push sur `dev` aboutit à une version accessible sur `https://mobility.beloucif.com` en moins de 15 minutes sans action manuelle.
+- **SC-001**: Un push sur `dev` aboutit à une version accessible sur `https://mobility.13-39-201-22.sslip.io` en moins de 15 minutes sans action manuelle.
 - **SC-002**: Couverture >= 80 % et Quality Gate `Passed` dans SonarQube pour le commit déployé.
 - **SC-003**: Afficher tous les véhicules < 20 % demande un seul clic et moins de 3 secondes.
 - **SC-004**: Les cinq scénarios Cassandra sont exécutés et consignés avec leur interprétation.
@@ -151,6 +151,6 @@ disponibilité de l'API et des nœuds Cassandra, et repère un pod indisponible.
 ## Assumptions
 
 - Le formateur accède au dépôt public `Adam-Blf/efrei-real-time-urban-mobility-starter` et à l'URL de démo ; Jenkins, SonarQube et Grafana sont protégés par mot de passe, captures fournies.
-- Le DNS `beloucif.com` est modifiable par Adam (enregistrement A vers l'IP publique Oracle).
-- Une VM unique héberge les 3 pods Cassandra : la réplication sur 3 nœuds Cassandra distincts est réelle, la tolérance matérielle d'une seule machine est une limite documentée.
+- Le nom `13-39-201-22.sslip.io` résout vers l'IP élastique du serveur K3s, sans registrar ni zone DNS à gérer.
+- Les 3 pods Cassandra occupent 3 instances EC2 distinctes (anti-affinité), dans une seule zone `eu-west-3` : la réplication est réelle, la tolérance à la panne d'une zone est une limite documentée.
 - La vidéo de 10 minutes est enregistrée par Adam à partir du script de démonstration fourni.

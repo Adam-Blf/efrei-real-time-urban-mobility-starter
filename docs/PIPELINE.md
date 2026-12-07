@@ -17,14 +17,14 @@ secours, scrutation du dépôt toutes les 2 minutes.
 
 ## Traçabilité
 
-Le tag `1.0.0-9dff831` relie l'image au commit `b0254ac`. Les labels OCI
+Le tag `<version>-<sha court>` relie l'image au commit qui l'a produite. Les labels OCI
 `org.opencontainers.image.revision` et `version` sont aussi posés dans l'image, et la version
 est exposée par `/health`. SonarQube reçoit `sonar.projectVersion` = tag et
 `sonar.scm.revision` = commit : l'analyse correspond exactement à la version déployée.
 
 ## Premier pipeline vert : build #8 (04/12/2026, 17:16 UTC)
 
-Déclenché par la scrutation du dépôt après le push du commit `c33517e` sur `dev`.
+Déclenché par la scrutation du dépôt après un push sur `dev`.
 
 ```
 Checkout     ->  #8 1.0.0-e2c872b
@@ -41,7 +41,7 @@ Vérification ->  {"status":"ok","version":"1.0.0-e2c872b","database":"up"}
 | Build | Étape | Cause | Correctif |
 |---|---|---|---|
 | #1 | Checkout | lecture légère du Jenkinsfile incompatible avec `*/dev` | `lightweight(false)` |
-| #2 | Build | client `docker` absent de l'image Jenkins (Debian trixie) | CLI et buildx copiés depuis `docker:cli` |
+| #2 | Build | client `docker` absent de l'image Jenkins (Debian trixie) | CLI Docker copiée depuis `docker:cli` |
 | #3 | Analyse | `waitForQualityGate` sans identifiant de tâche (scanner conteneurisé) | contrôle explicite par l'API SonarQube |
 | #4, #5 | Analyse | `report-task.txt` hors du workspace, continuation de ligne | `sonar.working.directory` fixé |
 | #6 | Publication | token Docker Hub sans droit d'écriture | nouveau token Read, Write, Delete |

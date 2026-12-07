@@ -46,7 +46,7 @@ ssh ubuntu@<CiPublicIp> "sudo bash /opt/ci/bootstrap.sh"
 Automatique à chaque push sur `dev` (stage `Déploiement`). Équivalent manuel :
 
 ```bash
-sed -i "s/newTag: .*/newTag: 1.0.0-9dff831/" k8s/base/kustomization.yaml
+sed -i "s/newTag: .*/newTag: <version>-<sha court>/" k8s/base/kustomization.yaml
 kubectl apply -k k8s/base
 kubectl -n mobility rollout status deployment/api
 kubectl -n mobility get pods,svc,pvc,endpoints -o wide

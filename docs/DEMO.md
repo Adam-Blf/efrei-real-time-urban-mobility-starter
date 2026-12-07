@@ -17,7 +17,7 @@ préparation et apparaît en cours dans la séquence Jenkins (`docs/evidence/10-
 | 6:15 à 6:45 | Docker Hub | pages `adamblf/mobility-backend` et `mobility-frontend` | Tags reliés au commit |
 | 6:45 à 7:45 | Cluster distant | `kubectl get nodes,pods,svc,pvc -n mobility -o wide` | 3 nœuds EC2, rollout, probes, nouvelle image en place |
 | 7:45 à 9:15 | Cassandra | `nodetool status`, `getendpoints`, `docs/CASSANDRA.md` | RF ou CL, scénarios 1 à 5, ALL tombe avec un nœud, seul ONE survit à deux |
-| 9:15 à 10:00 | Supervision | Grafana, tableau `Urban Mobility` | Pods prêts, nœuds Cassandra prêts, fraîcheur de l'ingestion, ressources ; différence avec le dashboard métier |
+| 9:15 à 10:00 | Supervision | Grafana, tableau `Urban Mobility - supervision technique` | Pods prêts, nœuds Cassandra prêts, fraîcheur de l'ingestion, ressources ; différence avec le dashboard métier |
 
 Commandes prêtes à copier :
 

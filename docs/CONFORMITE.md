@@ -11,15 +11,15 @@ version révisée du 04/12/2026. Chaque ligne renvoie à l'exigence et à sa pre
 | CI pilotée par Jenkins | Job `urban-mobility`, Jenkinsfile 8 étapes, configuration as code | `docs/evidence/06-jenkins-job.png` (Stage View), `07-jenkins-build-8.png`, `jenkins-builds.txt` |
 | Tests et qualité SonarQube | 71 pytest, 21 Vitest, Quality Gate `Mobility Gate` Passed | `docs/evidence/08-sonarqube.png`, `docs/evidence/sonarqube.txt` |
 | Images publiées sur Docker Hub | `adamblf/mobility-backend`, `adamblf/mobility-frontend` | `docs/evidence/04-dockerhub-backend.png`, `05-dockerhub-frontend.png` |
-| Déploiement automatique distant | Stage `Déploiement` vers K3s sur 3 EC2 AWS | `docs/evidence/jenkins-build-8.log` |
+| Déploiement automatique distant | Stage `Déploiement` vers K3s sur 3 EC2 AWS | `docs/evidence/jenkins-builds.txt` |
 | Orchestration Kubernetes | Deployments, StatefulSets, Services, Ingress, CronJob | `k8s/base/`, `docs/evidence/cluster-state.md` |
 | Réplication Cassandra, niveaux de cohérence | RF=3 sur 3 nœuds, 5 scénarios exécutés | `docs/CASSANDRA.md`, `cassandra/results/` |
 | Prometheus et Grafana | kube-prometheus-stack, tableau versionné | `docs/evidence/09-grafana.png`, `docs/evidence/prometheus.md` |
 | Solution sécurisée, documentée, reproductible | Secrets hors Git, docs complètes, infra as code | `docs/CONFIGURATION.md`, `docs/DEPLOYMENT.md`, `infra/aws/stack.yaml` |
 
 **Résultat attendu** (un push déclenche tests, qualité, images et déploiement) : obtenu.
-Le push de `c33517e` sur `dev` a produit le build #8, vert de bout en bout, publié
-`1.0.0-e2c872b` et déployé sur le cluster (`/health` renvoie cette version).
+Le build #8, vert de bout en bout, a publié `1.0.0-e2c872b` et déployé sur le cluster
+(`/health` renvoyait cette version pendant la démonstration).
 
 ## 2. Sujet, périmètre et données
 
@@ -84,7 +84,7 @@ Le push de `c33517e` sur `dev` a produit le build #8, vert de bout en bout, publ
 
 | Exigence | Réalisation |
 |---|---|
-| KPI : total, disponibles, batterie moyenne, critiques < 20 %, désactivés, réservés, autonomie moyenne | 7 KPI, plus « faibles 20 à 40 % » |
+| KPI : total, disponibles, batterie moyenne, critiques < 20 %, désactivés, réservés, autonomie moyenne | 8 indicateurs : les 7 exigés plus « faibles 20 à 40 % » |
 | Graphiques : répartition batterie, distribution autonomies, évolution batterie moyenne, évolution critiques, répartition statuts | 5 graphiques, plus disponibles et température |
 | Carte, couleur selon la batterie, fiche au clic | Leaflet, rouge, orange, vert, popup détaillé |
 | Filtres : batterie, autonomie, disponibilité, type, période | oui |
@@ -98,7 +98,7 @@ Le push de `c33517e` sur `dev` a produit le build #8, vert de bout en bout, publ
 |---|---|
 | Tests ETL, règles métier, endpoints, comportements critiques | `tests/`, `frontend/src/lib/lib.test.ts` |
 | Exécution dans Jenkins, rapport de couverture | stage `Tests`, JUnit, `coverage.xml`, lcov |
-| Couverture ≥ 80 % visible dans SonarQube | 95,4 % (« Required ≥ 80.0% »), `docs/evidence/08-sonarqube.png` |
+| Couverture ≥ 80 % visible dans SonarQube | 95,3 % (« Required ≥ 80.0% »), `docs/evidence/08-sonarqube.png` |
 | Bugs, vulnérabilités, smells, duplications, couverture | 0, 0, 0, 0 %, 95,3 % |
 | Quality Gate qui bloque le pipeline | contrôle explicite, builds #3 à #5 bloqués avant le build Docker |
 | Rapport correspondant à la version analysée | `sonar.projectVersion` = tag, `sonar.scm.revision` = commit |
@@ -161,7 +161,7 @@ Voir `docs/PIPELINE.md`.
 
 | Exigence | État |
 |---|---|
-| Couverture ≥ 80 % dans SonarQube | 95,4 % sur la dernière analyse |
+| Couverture ≥ 80 % dans SonarQube | 95,3 % sur la dernière analyse |
 | Quality Gate Passed, pipeline bloqué si échec | oui |
 | Automatisation par Jenkins | oui |
 | Traçabilité commit ↔ image | oui |
@@ -178,7 +178,7 @@ Voir `docs/PIPELINE.md`.
 | Livrable | Emplacement |
 |---|---|
 | Dépôt GitHub | https://github.com/Adam-Blf/efrei-real-time-urban-mobility-starter (branche `dev`) |
-| Pipeline Jenkins | `Jenkinsfile`, `docs/evidence/06-jenkins-job.png`, `docs/evidence/jenkins-build-8.log` |
+| Pipeline Jenkins | `Jenkinsfile`, `docs/evidence/06-jenkins-job.png`, `docs/evidence/jenkins-builds.txt` |
 | Tests et SonarQube | `tests/`, `docs/TESTS.md`, `docs/evidence/08-sonarqube.png` |
 | Images Docker | https://hub.docker.com/r/adamblf/mobility-backend, https://hub.docker.com/r/adamblf/mobility-frontend |
 | Déploiement Kubernetes | `k8s/`, `docs/DEPLOYMENT.md`, `docs/evidence/cluster-state.md` |
